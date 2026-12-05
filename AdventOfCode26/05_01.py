@@ -77,23 +77,9 @@ def first_star(instructions):
                     possible_settings.append(third_input)
     return possible_settings
 
-"""def second_star(instructions):
-    instructions = [p.strip("[]") for p in instructions.split()]
-    possible_settings = combinations(instructions, [0], 0)
-    return possible_settings
 
-def combinations(instructions, possible_settings, input):
-    for instruction in instructions:
-        output = int(identify_instruction(instruction, input))
-        if output not in possible_settings and output <10000:
-            possible_settings.append(output)
-        if 0 < output <10000:
-            print(output)
-            possible_settings = combinations(instructions, possible_settings, output)
-    return possible_settings
-"""
 from collections import deque
-def reachable(start, instructions):
+def second_star(start, instructions): #breadth first search
     instructions = [p.strip("[]") for p in instructions.split()]
     visited = {start}
     queue = deque([start])
@@ -108,4 +94,4 @@ def reachable(start, instructions):
                 queue.append(new)
     return visited
 
-print(sum(reachable(0, input)))
+print(sum(second_star(0, input)))
